@@ -22,27 +22,45 @@ function App() {
   };
 
   // SAVE
+  // SAVE CONFIG
   const saveConfig = async () => {
-    const flatFields = config.flatMap((section) => section.fields);
+    try {
+      // ✅ Flatten fields and attach actual full path
+      const flatFields = config.flatMap((section) =>
+        section.fields.map((field) => ({
+          label: field.label,
+          path: field.path,
+          value: field.value,
+          file: section.fullPath, // ✅ IMPORTANT (real file path for backend)
+        })),
+      );
 
-    await fetch("http://localhost:5000/api/config/save", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        data: flatFields,
-      }),
-    });
+      const res = await fetch("http://localhost:5000/api/config/save", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          data: flatFields,
+        }),
+      });
 
-    alert("Saved Successfully");
+      const result = await res.json();
+
+      if (result.success) {
+        alert("Saved Successfully");
+      } else {
+        alert("Error: " + result.error);
+      }
+    } catch (err) {
+      console.error("Save failed:", err);
+      alert("Failed to save");
+    }
   };
 
   return (
     <div className="p-10">
-      <h1 className="text-3xl font-bold mb-6">
-        UPYOG Configurator
-      </h1>
+      <h1 className="text-2xl font-semibold mb-6">UPYOG Configurator</h1>
 
       <input
         type="text"
@@ -60,17 +78,17 @@ function App() {
       </button>
 
       {config.map((section, idx) => (
-        <div key={idx} className="mt-6">
-          <h2 className="font-bold mb-2">{section.file}</h2>
+        <div key={idx} className="mt-6 border p-4 rounded-lg shadow-sm">
+          <h2 className="text-sm text-gray-500 mb-4">{section.file}</h2>
 
           {section.fields.map((field, i) => (
-            <div key={i} className="mb-3">
-              <label className="block mb-1">
+            <div key={i} className="mb-4">
+              <label className="text-sm text-gray-700 block mb-1">
                 {field.label}
               </label>
 
               <input
-                className="border p-2 w-full"
+                className="border border-gray-300 p-2 w-full rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
                 value={field.value || ""}
                 onChange={(e) => {
                   const updated = [...config];
