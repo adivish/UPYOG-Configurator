@@ -1,0 +1,320 @@
+{
+  "sections": [
+    {
+      "file": "config-as-code/environments/upyog-demo.yaml",
+      "type": "yaml",
+      "fields": [
+        {
+          "label": "Global Domain",
+          "path": "global.domain"
+        },
+        {
+          "label": "Setup Type",
+          "path": "global.setup"
+        },
+        {
+          "label": "Create Namespaces",
+          "path": "cluster-configs.namespaces.create"
+        },
+        {
+          "label": "Namespaces",
+          "path": "cluster-configs.namespaces.values"
+        },
+        {
+          "label": "Root Ingress Cert Issuer",
+          "path": "cluster-configs.root-ingress.cert-issuer"
+        },
+        {
+          "label": "eGov Config Namespace",
+          "path": "cluster-configs.configmaps.egov-config.namespace"
+        },
+        {
+          "label": "DB Host",
+          "path": "cluster-configs.configmaps.egov-config.data.db-host"
+        },
+        {
+          "label": "DB Name",
+          "path": "cluster-configs.configmaps.egov-config.data.db-name"
+        },
+        {
+          "label": "DB URL",
+          "path": "cluster-configs.configmaps.egov-config.data.db-url"
+        },
+        {
+          "label": "Domain Name",
+          "path": "cluster-configs.configmaps.egov-config.data.domain"
+        },
+        {
+          "label": "eGov Services FQDN",
+          "path": "cluster-configs.configmaps.egov-config.data.egov-services-fqdn-name"
+        },
+        {
+          "label": "State Level Tenant ID",
+          "path": "cluster-configs.configmaps.egov-config.data.egov-state-level-tenant-id"
+        },
+        {
+          "label": "S3 Assets Bucket",
+          "path": "cluster-configs.configmaps.egov-config.data.s3-assets-bucket"
+        },
+        {
+          "label": "Elasticsearch Host",
+          "path": "cluster-configs.configmaps.egov-config.data.es-host"
+        },
+        {
+          "label": "Elasticsearch Indexer Host",
+          "path": "cluster-configs.configmaps.egov-config.data.es-indexer-host"
+        },
+        {
+          "label": "Flyway Locations",
+          "path": "cluster-configs.configmaps.egov-config.data.flyway-locations"
+        },
+        {
+          "label": "Kafka Brokers",
+          "path": "cluster-configs.configmaps.egov-config.data.kafka-brokers"
+        },
+        {
+          "label": "Kafka Infra Brokers",
+          "path": "cluster-configs.configmaps.egov-config.data.kafka-infra-brokers"
+        },
+        {
+          "label": "JDBC Logging Level",
+          "path": "cluster-configs.configmaps.egov-config.data.logging-level-jdbc"
+        },
+        {
+          "label": "Mobile Validation Workaround",
+          "path": "cluster-configs.configmaps.egov-config.data.mobile-validation-workaround"
+        },
+        {
+          "label": "Serializer Timezone IST",
+          "path": "cluster-configs.configmaps.egov-config.data.serializers-timezone-in-ist"
+        },
+        {
+          "label": "Tomcat Max Connections",
+          "path": "cluster-configs.configmaps.egov-config.data.server-tomcat-max-connections"
+        },
+        {
+          "label": "Tomcat Max Threads",
+          "path": "cluster-configs.configmaps.egov-config.data.server-tomcat-max-threads"
+        },
+        {
+          "label": "SMS Enabled",
+          "path": "cluster-configs.configmaps.egov-config.data.sms-enabled"
+        },
+        {
+          "label": "Datasource Initial Size",
+          "path": "cluster-configs.configmaps.egov-config.data.spring-datasource-tomcat-initialSize"
+        },
+        {
+          "label": "Datasource Max Active",
+          "path": "cluster-configs.configmaps.egov-config.data.spring-datasource-tomcat-max-active"
+        },
+        {
+          "label": "Show SQL",
+          "path": "cluster-configs.configmaps.egov-config.data.spring-jpa-show-sql"
+        },
+        {
+          "label": "Timezone",
+          "path": "cluster-configs.configmaps.egov-config.data.timezone"
+        },
+        {
+          "label": "Tracer Exception Details",
+          "path": "cluster-configs.configmaps.egov-config.data.tracer-errors-provideexceptionindetails"
+        },
+        {
+          "label": "BND Free Download Tenants",
+          "path": "cluster-configs.configmaps.egov-config.data.egov-bnd-freedownload-tenants"
+        },
+        {
+          "label": "BND Live Citizen Tenants",
+          "path": "cluster-configs.configmaps.egov-config.data.egov-bnd-live-citizen-tenants"
+        },
+        {
+          "label": "eGov Service Host Namespace",
+          "path": "cluster-configs.configmaps.egov-service-host.namespace"
+        }
+      ]
+    },
+    {
+      "file": "config-as-code/environments/upyog-demo-secrets.yaml",
+      "type": "yaml",
+      "fields": [
+        {
+          "label": "DB Username",
+          "path": "cluster-configs.secrets.db.username"
+        },
+        {
+          "label": "DB Password",
+          "path": "cluster-configs.secrets.db.password"
+        },
+        {
+          "label": "Flyway Username",
+          "path": "cluster-configs.secrets.db.flywayUsername"
+        },
+        {
+          "label": "Flyway Password",
+          "path": "cluster-configs.secrets.db.flywayPassword"
+        },
+        {
+          "label": "SMS Username",
+          "path": "cluster-configs.secrets.egov-notification-sms.username"
+        },
+        {
+          "label": "SMS Password",
+          "path": "cluster-configs.secrets.egov-notification-sms.password"
+        },
+        {
+          "label": "AWS Key",
+          "path": "cluster-configs.secrets.egov-filestore.aws-key"
+        },
+        {
+          "label": "AWS Secret Key",
+          "path": "cluster-configs.secrets.egov-filestore.aws-secret-key"
+        },
+        {
+          "label": "Google Maps Key",
+          "path": "cluster-configs.secrets.egov-location.gmapskey"
+        },
+        {
+          "label": "Axis Merchant ID",
+          "path": "cluster-configs.secrets.egov-pg-service.axis-merchant-id"
+        },
+        {
+          "label": "Axis Merchant Secret Key",
+          "path": "cluster-configs.secrets.egov-pg-service.axis-merchant-secret-key"
+        },
+        {
+          "label": "Axis Merchant User",
+          "path": "cluster-configs.secrets.egov-pg-service.axis-merchant-user"
+        },
+        {
+          "label": "Axis Merchant Password",
+          "path": "cluster-configs.secrets.egov-pg-service.axis-merchant-pwd"
+        },
+        {
+          "label": "Axis Merchant Access Code",
+          "path": "cluster-configs.secrets.egov-pg-service.axis-merchant-access-code"
+        },
+        {
+          "label": "PayU Merchant Key",
+          "path": "cluster-configs.secrets.egov-pg-service.payu-merchant-key"
+        },
+        {
+          "label": "PayU Merchant Salt",
+          "path": "cluster-configs.secrets.egov-pg-service.payu-merchant-salt"
+        },
+        {
+          "label": "PgAdmin Admin Email",
+          "path": "cluster-configs.secrets.pgadmin.admin-email"
+        },
+        {
+          "label": "PgAdmin Admin Password",
+          "path": "cluster-configs.secrets.pgadmin.admin-password"
+        },
+        {
+          "label": "PgAdmin Read Email",
+          "path": "cluster-configs.secrets.pgadmin.read-email"
+        },
+        {
+          "label": "PgAdmin Read Password",
+          "path": "cluster-configs.secrets.pgadmin.read-password"
+        },
+        {
+          "label": "Elasticsearch Password",
+          "path": "cluster-configs.secrets.elasticsearch-master-creds.password"
+        },
+        {
+          "label": "Kafka Kraft Cluster ID",
+          "path": "cluster-configs.secrets.kafka-kraft.kraft-cluster-id"
+        },
+        {
+          "label": "Encryption Master Password",
+          "path": "cluster-configs.secrets.egov-enc-service.master-password"
+        },
+        {
+          "label": "Encryption Master Salt",
+          "path": "cluster-configs.secrets.egov-enc-service.master-salt"
+        },
+        {
+          "label": "Encryption Initial Vector",
+          "path": "cluster-configs.secrets.egov-enc-service.master-initialvector"
+        },
+        {
+          "label": "Mail Sender Username",
+          "path": "cluster-configs.secrets.egov-notification-mail.mailsenderusername"
+        },
+        {
+          "label": "Mail Sender Password",
+          "path": "cluster-configs.secrets.egov-notification-mail.mailsenderpassword"
+        },
+        {
+          "label": "Git Sync SSH Key",
+          "path": "cluster-configs.secrets.git-sync.ssh"
+        },
+        {
+          "label": "Git Sync Known Hosts",
+          "path": "cluster-configs.secrets.git-sync.known-hosts"
+        },
+        {
+          "label": "Kibana Namespace",
+          "path": "cluster-configs.secrets.kibana.namespace"
+        },
+        {
+          "label": "Kibana Credentials",
+          "path": "cluster-configs.secrets.kibana.credentials"
+        },
+        {
+          "label": "SI Microservice User",
+          "path": "cluster-configs.secrets.egov-si-microservice.si-microservice-user"
+        },
+        {
+          "label": "SI Microservice Password",
+          "path": "cluster-configs.secrets.egov-si-microservice.si-microservice-password"
+        },
+        {
+          "label": "Finance Mail Sender Password",
+          "path": "cluster-configs.secrets.egov-si-microservice.mail-sender-password"
+        },
+        {
+          "label": "eDCR Mail Username",
+          "path": "cluster-configs.secrets.egov-edcr-notification.edcr-mail-username"
+        },
+        {
+          "label": "eDCR Mail Password",
+          "path": "cluster-configs.secrets.egov-edcr-notification.edcr-mail-password"
+        },
+        {
+          "label": "eDCR SMS Username",
+          "path": "cluster-configs.secrets.egov-edcr-notification.edcr-sms-username"
+        },
+        {
+          "label": "eDCR SMS Password",
+          "path": "cluster-configs.secrets.egov-edcr-notification.edcr-sms-password"
+        },
+        {
+          "label": "Chatbot Username",
+          "path": "cluster-configs.secrets.chatbot.valuefirst-username"
+        },
+        {
+          "label": "Chatbot Password",
+          "path": "cluster-configs.secrets.chatbot.valuefirst-password"
+        },
+        {
+          "label": "Citizen Login OTP Fixed Value",
+          "path": "cluster-configs.secrets.egov-user-chatbot.citizen-login-password-otp-fixed-value"
+        },
+        {
+          "label": "OAuth Client ID",
+          "path": "cluster-configs.secrets.oauth2-proxy.clientID"
+        },
+        {
+          "label": "OAuth Client Secret",
+          "path": "cluster-configs.secrets.oauth2-proxy.clientSecret"
+        },
+        {
+          "label": "OAuth Cookie Secret",
+          "path": "cluster-configs.secrets.oauth2-proxy.cookieSecret"
+        }
+      ]
+    }
+  ]
+}
