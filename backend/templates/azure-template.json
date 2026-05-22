@@ -1,0 +1,28 @@
+{
+  "sections": [
+    {
+      "file": "config-as-code/environments/egov-demo.yaml",
+      "type": "yaml",
+      "fields": [
+        {
+          "label": "Domain",
+          "path": "global.domain"
+        }
+      ]
+    },
+    {
+      "file": "config-as-code/environments/egov-demo-secrets.yaml",
+      "type": "yaml",
+      "fields": [
+        {
+          "label": "DB Username",
+          "path": "cluster-configs.secrets.db.username"
+        },
+        {
+          "label": "DB Password",
+          "path": "cluster-configs.secrets.db.password"
+        }
+      ]
+    }
+  ]
+}
