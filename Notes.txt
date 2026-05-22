@@ -1,0 +1,1286 @@
+i have made an app which takes codebase from local system and scans specific files for specific fields which needs to be updates basically my idea is that for fresh deployemt i have to update the values so instead of doing manually i want to take this approach 
+i am sharing my codebase tree and some code and files
+tree of the codebase which will be fixed -Volume serial number is 00000035 8E90:1DB2
+C:.
+└───UPYOG-Setup-DevOps
+    ├───ci-as-code
+    │   ├───src
+    │   │   └───org
+    │   │       └───egov
+    │   │           └───jenkins
+    │   │               └───models
+    │   └───vars
+    ├───config-as-code
+    │   ├───environments
+    │   ├───helm
+    │   │   └───charts
+    │   │       ├───backbone-services
+    │   │       │   ├───azure-nginx
+    │   │       │   ├───cert-manager
+    │   │       │   │   ├───crds
+    │   │       │   │   └───templates
+    │   │       │   ├───cluster-autoscaler
+    │   │       │   │   └───templates
+    │   │       │   ├───elasticsearch
+    │   │       │   │   └───templates
+    │   │       │   ├───es-curator
+    │   │       │   │   └───templates
+    │   │       │   ├───fluent-bit
+    │   │       │   │   └───templates
+    │   │       │   ├───grafana
+    │   │       │   │   └───templates
+    │   │       │   ├───ingress-nginx
+    │   │       │   │   ├───changelog
+    │   │       │   │   ├───ci
+    │   │       │   │   └───templates
+    │   │       │   │       └───admission-webhooks
+    │   │       │   │           └───job-patch
+    │   │       │   ├───jaeger
+    │   │       │   │   └───templates
+    │   │       │   ├───jenkins
+    │   │       │   │   └───templates
+    │   │       │   ├───kafka
+    │   │       │   │   └───templates
+    │   │       │   ├───kafka-connect
+    │   │       │   │   └───templates
+    │   │       │   ├───kafka-connect-restart-tasks
+    │   │       │   │   └───templates
+    │   │       │   ├───kafka-v2
+    │   │       │   │   └───templates
+    │   │       │   ├───kaniko-cache-warmer
+    │   │       │   │   └───templates
+    │   │       │   ├───kibana-v1
+    │   │       │   │   └───templates
+    │   │       │   ├───kube-state-metrics
+    │   │       │   │   └───templates
+    │   │       │   ├───kuberhealthy
+    │   │       │   │   ├───crds
+    │   │       │   │   └───templates
+    │   │       │   ├───minio
+    │   │       │   │   └───templates
+    │   │       │   ├───nginx-errors
+    │   │       │   │   └───templates
+    │   │       │   │       └───tests
+    │   │       │   ├───oauth2-proxy
+    │   │       │   │   └───templates
+    │   │       │   ├───pgadmin
+    │   │       │   │   └───templates
+    │   │       │   ├───playground
+    │   │       │   │   └───templates
+    │   │       │   ├───postgres
+    │   │       │   │   └───templates
+    │   │       │   ├───prometheus-kafka-exporter
+    │   │       │   │   └───templates
+    │   │       │   ├───prometheus-operator
+    │   │       │   │   ├───crds
+    │   │       │   │   ├───hack
+    │   │       │   │   │   └───minikube
+    │   │       │   │   └───templates
+    │   │       │   │       ├───alertmanager
+    │   │       │   │       ├───exporters
+    │   │       │   │       │   ├───core-dns
+    │   │       │   │       │   ├───kube-api-server
+    │   │       │   │       │   ├───kube-controller-manager
+    │   │       │   │       │   ├───kube-dns
+    │   │       │   │       │   ├───kube-etcd
+    │   │       │   │       │   ├───kube-proxy
+    │   │       │   │       │   ├───kube-scheduler
+    │   │       │   │       │   ├───kube-state-metrics
+    │   │       │   │       │   ├───kubelet
+    │   │       │   │       │   └───node-exporter
+    │   │       │   │       ├───operator
+    │   │       │   │       └───prometheus
+    │   │       │   │           ├───rules
+    │   │       │   │           └───rules-1.14
+    │   │       │   ├───redis
+    │   │       │   │   └───templates
+    │   │       │   ├───redoc
+    │   │       │   │   └───templates
+    │   │       │   ├───s3-proxy
+    │   │       │   │   └───templates
+    │   │       │   ├───spot-termination-handler
+    │   │       │   │   └───templates
+    │   │       │   ├───zookeeper
+    │   │       │   │   └───templates
+    │   │       │   └───zookeeper-v2
+    │   │       │       └───templates
+    │   │       ├───business-services
+    │   │       │   ├───billing-service
+    │   │       │   │   └───templates
+    │   │       │   ├───collection-services
+    │   │       │   │   └───templates
+    │   │       │   ├───dashboard-analytics
+    │   │       │   │   └───templates
+    │   │       │   ├───dashboard-ingest
+    │   │       │   │   └───templates
+    │   │       │   ├───egf-account-details-consumer
+    │   │       │   │   └───templates
+    │   │       │   ├───egf-instrument
+    │   │       │   │   └───templates
+    │   │       │   ├───egf-master
+    │   │       │   │   └───templates
+    │   │       │   ├───egf-masters
+    │   │       │   │   └───templates
+    │   │       │   ├───egf-voucher-indexer
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-apportion-service
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-edcr
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-finance
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-hrms
+    │   │       │   │   └───templates
+    │   │       │   ├───finance-collections-voucher-consumer
+    │   │       │   │   └───templates
+    │   │       │   ├───mysql
+    │   │       │   │   └───templates
+    │   │       │   └───wordpress
+    │   │       │       └───templates
+    │   │       ├───cluster-configs
+    │   │       │   └───templates
+    │   │       │       ├───0-namespaces
+    │   │       │       ├───configmaps
+    │   │       │       ├───ingress
+    │   │       │       ├───rbac
+    │   │       │       ├───secrets
+    │   │       │       └───services
+    │   │       ├───common
+    │   │       │   └───templates
+    │   │       ├───core-services
+    │   │       │   ├───chatbot
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-accesscontrol
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-common-masters
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-data-uploader
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-document-uploader
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-enc-service
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-filestore
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-idgen
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-index-custom-consumer
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-indexer
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-localization
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-location
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-mdms-service
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-notification-mail
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-notification-sms
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-otp
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-pdf
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-persister
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-pg-service
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-searcher
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-telemetry-kafka-streams
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-url-shortening
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-user
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-user-chatbot
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-workflow
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-workflow-v2
+    │   │       │   │   └───templates
+    │   │       │   ├───internal-gateway
+    │   │       │   │   └───templates
+    │   │       │   ├───mailbot
+    │   │       │   │   └───templates
+    │   │       │   ├───national-dashboard-ingest
+    │   │       │   │   └───templates
+    │   │       │   ├───national-dashboard-kafka-pipeline
+    │   │       │   │   └───templates
+    │   │       │   ├───nlp-engine
+    │   │       │   │   └───templates
+    │   │       │   ├───pdf-service
+    │   │       │   │   └───templates
+    │   │       │   ├───report
+    │   │       │   │   └───templates
+    │   │       │   ├───telemetry
+    │   │       │   │   └───templates
+    │   │       │   ├───user-otp
+    │   │       │   │   └───templates
+    │   │       │   ├───xstate-chatbot
+    │   │       │   │   └───templates
+    │   │       │   └───zuul
+    │   │       │       └───templates
+    │   │       ├───frontend
+    │   │       │   ├───citizen
+    │   │       │   │   └───templates
+    │   │       │   ├───common-screen
+    │   │       │   │   └───templates
+    │   │       │   ├───digit-ui
+    │   │       │   │   └───templates
+    │   │       │   ├───dss-dashboard
+    │   │       │   │   └───templates
+    │   │       │   ├───employee
+    │   │       │   │   └───templates
+    │   │       │   ├───employee-mcs
+    │   │       │   │   └───templates
+    │   │       │   ├───employee-tradelicence
+    │   │       │   │   └───templates
+    │   │       │   ├───hrms-web
+    │   │       │   │   └───templates
+    │   │       │   ├───rainmaker-custom-service
+    │   │       │   │   └───templates
+    │   │       │   ├───react-pgr-web
+    │   │       │   │   └───templates
+    │   │       │   ├───ui-app
+    │   │       │   │   └───templates
+    │   │       │   ├───ui-dashboard
+    │   │       │   │   └───templates
+    │   │       │   ├───ui-localisation
+    │   │       │   │   └───templates
+    │   │       │   └───ui-uploader
+    │   │       │       └───templates
+    │   │       ├───municipal-services
+    │   │       │   ├───bpa-calculator
+    │   │       │   │   └───templates
+    │   │       │   ├───bpa-services
+    │   │       │   │   └───templates
+    │   │       │   ├───echallan-calculator
+    │   │       │   │   └───templates
+    │   │       │   ├───echallan-services
+    │   │       │   │   └───templates
+    │   │       │   ├───egov-user-event
+    │   │       │   │   └───templates
+    │   │       │   ├───firenoc-calculator
+    │   │       │   │   └───templates
+    │   │       │   ├───firenoc-services
+    │   │       │   │   └───templates
+    │   │       │   ├───fsm
+    │   │       │   │   └───templates
+    │   │       │   ├───fsm-calculator
+    │   │       │   │   └───templates
+    │   │       │   ├───inbox
+    │   │       │   │   └───templates
+    │   │       │   ├───land-services
+    │   │       │   │   └───templates
+    │   │       │   ├───noc-services
+    │   │       │   │   └───templates
+    │   │       │   ├───pgr-services
+    │   │       │   │   └───templates
+    │   │       │   ├───property-services
+    │   │       │   │   └───templates
+    │   │       │   ├───pt-calculator-v2
+    │   │       │   │   └───templates
+    │   │       │   ├───pt-services-v2
+    │   │       │   │   └───templates
+    │   │       │   ├───rainmaker-pgr
+    │   │       │   │   └───templates
+    │   │       │   ├───sw-calculator
+    │   │       │   │   └───templates
+    │   │       │   ├───sw-services
+    │   │       │   │   └───templates
+    │   │       │   ├───tl-calculator
+    │   │       │   │   └───templates
+    │   │       │   ├───tl-services
+    │   │       │   │   └───templates
+    │   │       │   ├───turn-io-adapter
+    │   │       │   │   └───templates
+    │   │       │   ├───vehicle
+    │   │       │   │   └───templates
+    │   │       │   ├───vendor
+    │   │       │   │   └───templates
+    │   │       │   ├───ws-calculator
+    │   │       │   │   └───templates
+    │   │       │   └───ws-services
+    │   │       │       └───templates
+    │   │       └───utilities
+    │   │           ├───case-management
+    │   │           │   └───templates
+    │   │           ├───cova-dgr-fetch
+    │   │           │   └───templates
+    │   │           ├───data-upload
+    │   │           │   └───templates
+    │   │           ├───egov-custom-consumer
+    │   │           │   └───templates
+    │   │           ├───egov-weekly-impact-notifier
+    │   │           │   └───templates
+    │   │           └───mailbot-cron
+    │   │               └───templates
+    │   └───product-release-charts
+    │       └───DIGIT
+    ├───deploy-as-code
+    │   └───deployer
+    │       ├───cmd
+    │       ├───configs
+    │       ├───internal
+    │       │   ├───app
+    │       │   │   └───_your_app_
+    │       │   └───pkg
+    │       │       └───_your_private_lib_
+    │       └───pkg
+    │           └───cmd
+    │               └───deployer
+    └───infra-as-code
+        ├───ansible
+        └───terraform
+            ├───egov-cicd
+            │   └───remote-state
+            ├───modules
+            │   ├───db
+            │   │   ├───aws
+            │   │   ├───azure
+            │   │   └───gke
+            │   ├───Instance
+            │   │   └───aws-ec2
+            │   ├───kubernetes
+            │   │   ├───aws
+            │   │   │   ├───eks-cluster
+            │   │   │   ├───network
+            │   │   │   └───workers
+            │   │   ├───azure
+            │   │   └───gke
+            │   ├───node-pool
+            │   │   └───aws
+            │   └───storage
+            │       ├───aws
+            │       ├───azure
+            │       ├───gke
+            │       └───openstack
+            ├───node-pool
+            ├───quickstart-aws-ec2
+            ├───sample-aws
+            │   └───remote-state
+            ├───sample-azure
+            │   └───remote-state
+            ├───sample-central-instance
+            │   └───remote-state
+            ├───sample-gke
+            └───scripts
+PS C:\Users\MN154YB\OneDrive - EY\Desktop\SUDASTG>
+
+my code which i built
+Volume serial number is 00000069 8E90:1DB2
+C:.
+├───backend
+│   ├───node_modules
+│   │   ├───.bin
+│   │   ├───accepts
+│   │   ├───append-field
+│   │   │   ├───lib
+│   │   │   └───test
+│   │   ├───body-parser
+│   │   │   └───lib
+│   │   │       └───types
+│   │   ├───buffer-from
+│   │   ├───busboy
+│   │   │   ├───.github
+│   │   │   │   └───workflows
+│   │   │   ├───bench
+│   │   │   ├───lib
+│   │   │   │   └───types
+│   │   │   └───test
+│   │   ├───bytes
+│   │   ├───call-bind-apply-helpers
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───call-bound
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───concat-stream
+│   │   ├───content-disposition
+│   │   ├───content-type
+│   │   ├───cookie
+│   │   ├───cookie-signature
+│   │   ├───cors
+│   │   │   └───lib
+│   │   ├───debug
+│   │   │   └───src
+│   │   ├───depd
+│   │   │   └───lib
+│   │   │       └───browser
+│   │   ├───dunder-proto
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───ee-first
+│   │   ├───encodeurl
+│   │   ├───es-define-property
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───es-errors
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───es-object-atoms
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───escape-html
+│   │   ├───etag
+│   │   ├───express
+│   │   │   └───lib
+│   │   ├───finalhandler
+│   │   ├───forwarded
+│   │   ├───fresh
+│   │   ├───function-bind
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───get-intrinsic
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───get-proto
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───gopd
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───has-symbols
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   │       └───shams
+│   │   ├───hasown
+│   │   │   └───.github
+│   │   ├───http-errors
+│   │   ├───iconv-lite
+│   │   │   ├───encodings
+│   │   │   │   └───tables
+│   │   │   ├───lib
+│   │   │   │   └───helpers
+│   │   │   └───types
+│   │   ├───inherits
+│   │   ├───ipaddr.js
+│   │   │   └───lib
+│   │   ├───is-promise
+│   │   ├───math-intrinsics
+│   │   │   ├───.github
+│   │   │   ├───constants
+│   │   │   └───test
+│   │   ├───media-typer
+│   │   ├───merge-descriptors
+│   │   ├───mime-db
+│   │   ├───mime-types
+│   │   ├───ms
+│   │   ├───multer
+│   │   │   ├───lib
+│   │   │   ├───node_modules
+│   │   │   │   ├───media-typer
+│   │   │   │   ├───mime-db
+│   │   │   │   ├───mime-types
+│   │   │   │   └───type-is
+│   │   │   └───storage
+│   │   ├───negotiator
+│   │   │   └───lib
+│   │   ├───object-assign
+│   │   ├───object-inspect
+│   │   │   ├───.github
+│   │   │   ├───example
+│   │   │   └───test
+│   │   │       └───browser
+│   │   ├───on-finished
+│   │   ├───once
+│   │   ├───parseurl
+│   │   ├───path-to-regexp
+│   │   │   └───dist
+│   │   ├───proxy-addr
+│   │   ├───qs
+│   │   │   ├───.github
+│   │   │   ├───dist
+│   │   │   ├───lib
+│   │   │   └───test
+│   │   ├───range-parser
+│   │   ├───raw-body
+│   │   ├───readable-stream
+│   │   │   └───lib
+│   │   │       └───internal
+│   │   │           └───streams
+│   │   ├───router
+│   │   │   └───lib
+│   │   ├───safe-buffer
+│   │   ├───safer-buffer
+│   │   ├───send
+│   │   ├───serve-static
+│   │   ├───setprototypeof
+│   │   │   └───test
+│   │   ├───side-channel
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───side-channel-list
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───side-channel-map
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───side-channel-weakmap
+│   │   │   ├───.github
+│   │   │   └───test
+│   │   ├───statuses
+│   │   ├───streamsearch
+│   │   │   ├───.github
+│   │   │   │   └───workflows
+│   │   │   ├───lib
+│   │   │   └───test
+│   │   ├───string_decoder
+│   │   │   └───lib
+│   │   ├───toidentifier
+│   │   ├───type-is
+│   │   │   └───node_modules
+│   │   │       └───content-type
+│   │   │           └───dist
+│   │   ├───typedarray
+│   │   │   ├───example
+│   │   │   └───test
+│   │   │       └───server
+│   │   ├───unpipe
+│   │   ├───util-deprecate
+│   │   ├───vary
+│   │   ├───wrappy
+│   │   └───yaml
+│   │       ├───browser
+│   │       │   └───dist
+│   │       │       ├───compose
+│   │       │       ├───doc
+│   │       │       ├───nodes
+│   │       │       ├───parse
+│   │       │       ├───schema
+│   │       │       │   ├───common
+│   │       │       │   ├───core
+│   │       │       │   ├───json
+│   │       │       │   └───yaml-1.1
+│   │       │       └───stringify
+│   │       └───dist
+│   │           ├───compose
+│   │           ├───doc
+│   │           ├───nodes
+│   │           ├───parse
+│   │           ├───schema
+│   │           │   ├───common
+│   │           │   ├───core
+│   │           │   ├───json
+│   │           │   └───yaml-1.1
+│   │           └───stringify
+│   ├───routes
+│   ├───services
+│   └───templates
+└───frontend
+    ├───node_modules
+    │   ├───.bin
+    │   ├───.vite
+    │   │   └───deps
+    │   ├───.vite-temp
+    │   ├───@babel
+    │   │   ├───code-frame
+    │   │   │   └───lib
+    │   │   ├───compat-data
+    │   │   │   └───data
+    │   │   ├───core
+    │   │   │   ├───lib
+    │   │   │   │   ├───config
+    │   │   │   │   │   ├───files
+    │   │   │   │   │   ├───helpers
+    │   │   │   │   │   └───validation
+    │   │   │   │   ├───errors
+    │   │   │   │   ├───gensync-utils
+    │   │   │   │   ├───parser
+    │   │   │   │   │   └───util
+    │   │   │   │   ├───tools
+    │   │   │   │   ├───transformation
+    │   │   │   │   │   ├───file
+    │   │   │   │   │   └───util
+    │   │   │   │   └───vendor
+    │   │   │   └───src
+    │   │   │       └───config
+    │   │   │           └───files
+    │   │   ├───generator
+    │   │   │   └───lib
+    │   │   │       ├───generators
+    │   │   │       └───node
+    │   │   ├───helper-compilation-targets
+    │   │   │   └───lib
+    │   │   ├───helper-globals
+    │   │   │   └───data
+    │   │   ├───helper-module-imports
+    │   │   │   └───lib
+    │   │   ├───helper-module-transforms
+    │   │   │   └───lib
+    │   │   ├───helper-string-parser
+    │   │   │   └───lib
+    │   │   ├───helper-validator-identifier
+    │   │   │   └───lib
+    │   │   ├───helper-validator-option
+    │   │   │   └───lib
+    │   │   ├───helpers
+    │   │   │   └───lib
+    │   │   │       └───helpers
+    │   │   ├───parser
+    │   │   │   ├───bin
+    │   │   │   ├───lib
+    │   │   │   └───typings
+    │   │   ├───template
+    │   │   │   └───lib
+    │   │   ├───traverse
+    │   │   │   └───lib
+    │   │   │       ├───path
+    │   │   │       │   ├───inference
+    │   │   │       │   └───lib
+    │   │   │       └───scope
+    │   │   │           └───lib
+    │   │   └───types
+    │   │       └───lib
+    │   │           ├───asserts
+    │   │           │   └───generated
+    │   │           ├───ast-types
+    │   │           │   └───generated
+    │   │           ├───builders
+    │   │           │   ├───flow
+    │   │           │   ├───generated
+    │   │           │   ├───react
+    │   │           │   └───typescript
+    │   │           ├───clone
+    │   │           ├───comments
+    │   │           ├───constants
+    │   │           │   └───generated
+    │   │           ├───converters
+    │   │           ├───definitions
+    │   │           ├───modifications
+    │   │           │   ├───flow
+    │   │           │   └───typescript
+    │   │           ├───retrievers
+    │   │           ├───traverse
+    │   │           ├───utils
+    │   │           │   └───react
+    │   │           └───validators
+    │   │               ├───generated
+    │   │               └───react
+    │   ├───@eslint
+    │   │   ├───config-array
+    │   │   │   └───dist
+    │   │   │       ├───cjs
+    │   │   │       │   └───std__path
+    │   │   │       └───esm
+    │   │   │           └───std__path
+    │   │   ├───config-helpers
+    │   │   │   └───dist
+    │   │   │       ├───cjs
+    │   │   │       └───esm
+    │   │   ├───core
+    │   │   │   └───dist
+    │   │   │       ├───cjs
+    │   │   │       └───esm
+    │   │   ├───js
+    │   │   │   ├───src
+    │   │   │   │   └───configs
+    │   │   │   └───types
+    │   │   ├───object-schema
+    │   │   │   └───dist
+    │   │   │       ├───cjs
+    │   │   │       └───esm
+    │   │   └───plugin-kit
+    │   │       └───dist
+    │   │           ├───cjs
+    │   │           └───esm
+    │   ├───@eslint-community
+    │   │   ├───eslint-utils
+    │   │   │   └───node_modules
+    │   │   │       └───eslint-visitor-keys
+    │   │   │           ├───dist
+    │   │   │           └───lib
+    │   │   └───regexpp
+    │   ├───@humanfs
+    │   │   ├───core
+    │   │   │   ├───dist
+    │   │   │   └───src
+    │   │   ├───node
+    │   │   │   ├───dist
+    │   │   │   └───src
+    │   │   └───types
+    │   │       └───src
+    │   ├───@humanwhocodes
+    │   │   ├───module-importer
+    │   │   │   ├───dist
+    │   │   │   └───src
+    │   │   └───retry
+    │   │       └───dist
+    │   ├───@jridgewell
+    │   │   ├───gen-mapping
+    │   │   │   ├───dist
+    │   │   │   │   └───types
+    │   │   │   ├───src
+    │   │   │   └───types
+    │   │   ├───remapping
+    │   │   │   ├───dist
+    │   │   │   ├───src
+    │   │   │   └───types
+    │   │   ├───resolve-uri
+    │   │   │   └───dist
+    │   │   │       └───types
+    │   │   ├───sourcemap-codec
+    │   │   │   ├───dist
+    │   │   │   ├───src
+    │   │   │   └───types
+    │   │   └───trace-mapping
+    │   │       ├───dist
+    │   │       ├───src
+    │   │       └───types
+    │   ├───@oxc-project
+    │   │   └───types
+    │   ├───@rolldown
+    │   │   ├───binding-win32-x64-msvc
+    │   │   └───pluginutils
+    │   │       └───dist
+    │   │           └───filter
+    │   ├───@types
+    │   │   ├───esrecurse
+    │   │   ├───estree
+    │   │   ├───json-schema
+    │   │   ├───react
+    │   │   │   └───ts5.0
+    │   │   └───react-dom
+    │   │       └───test-utils
+    │   ├───@vitejs
+    │   │   └───plugin-react
+    │   │       ├───dist
+    │   │       └───types
+    │   ├───acorn
+    │   │   ├───bin
+    │   │   └───dist
+    │   ├───acorn-jsx
+    │   ├───ajv
+    │   │   ├───dist
+    │   │   ├───lib
+    │   │   │   ├───compile
+    │   │   │   ├───dot
+    │   │   │   ├───dotjs
+    │   │   │   └───refs
+    │   │   └───scripts
+    │   ├───autoprefixer
+    │   │   ├───bin
+    │   │   ├───data
+    │   │   └───lib
+    │   │       └───hacks
+    │   ├───balanced-match
+    │   │   └───dist
+    │   │       ├───commonjs
+    │   │       └───esm
+    │   ├───baseline-browser-mapping
+    │   │   └───dist
+    │   ├───brace-expansion
+    │   │   └───dist
+    │   │       ├───commonjs
+    │   │       └───esm
+    │   ├───browserslist
+    │   ├───caniuse-lite
+    │   │   ├───data
+    │   │   │   ├───features
+    │   │   │   └───regions
+    │   │   └───dist
+    │   │       ├───lib
+    │   │       └───unpacker
+    │   ├───convert-source-map
+    │   ├───cross-spawn
+    │   │   └───lib
+    │   │       └───util
+    │   ├───csstype
+    │   ├───debug
+    │   │   └───src
+    │   ├───deep-is
+    │   │   ├───example
+    │   │   └───test
+    │   ├───detect-libc
+    │   │   └───lib
+    │   ├───electron-to-chromium
+    │   ├───escalade
+    │   │   ├───dist
+    │   │   └───sync
+    │   ├───escape-string-regexp
+    │   ├───eslint
+    │   │   ├───bin
+    │   │   ├───conf
+    │   │   ├───lib
+    │   │   │   ├───cli-engine
+    │   │   │   │   └───formatters
+    │   │   │   ├───config
+    │   │   │   ├───eslint
+    │   │   │   ├───languages
+    │   │   │   │   └───js
+    │   │   │   │       └───source-code
+    │   │   │   │           └───token-store
+    │   │   │   ├───linter
+    │   │   │   │   └───code-path-analysis
+    │   │   │   ├───rule-tester
+    │   │   │   ├───rules
+    │   │   │   │   └───utils
+    │   │   │   │       └───unicode
+    │   │   │   ├───services
+    │   │   │   ├───shared
+    │   │   │   └───types
+    │   │   └───messages
+    │   ├───eslint-plugin-react-hooks
+    │   │   └───cjs
+    │   ├───eslint-plugin-react-refresh
+    │   ├───eslint-scope
+    │   │   ├───dist
+    │   │   └───lib
+    │   ├───eslint-visitor-keys
+    │   │   ├───dist
+    │   │   └───lib
+    │   ├───espree
+    │   │   ├───dist
+    │   │   └───lib
+    │   ├───esquery
+    │   │   └───dist
+    │   ├───esrecurse
+    │   ├───estraverse
+    │   ├───esutils
+    │   │   └───lib
+    │   ├───fast-deep-equal
+    │   │   └───es6
+    │   ├───fast-json-stable-stringify
+    │   │   ├───.github
+    │   │   ├───benchmark
+    │   │   ├───example
+    │   │   └───test
+    │   ├───fast-levenshtein
+    │   ├───fdir
+    │   │   └───dist
+    │   ├───file-entry-cache
+    │   ├───find-up
+    │   ├───flat-cache
+    │   │   └───src
+    │   ├───flatted
+    │   │   ├───cjs
+    │   │   ├───esm
+    │   │   ├───golang
+    │   │   │   └───pkg
+    │   │   │       └───flatted
+    │   │   ├───php
+    │   │   ├───python
+    │   │   └───types
+    │   ├───fraction.js
+    │   │   ├───dist
+    │   │   ├───examples
+    │   │   ├───src
+    │   │   └───tests
+    │   ├───gensync
+    │   │   └───test
+    │   ├───glob-parent
+    │   ├───globals
+    │   ├───hermes-estree
+    │   │   └───dist
+    │   │       └───generated
+    │   ├───hermes-parser
+    │   │   └───dist
+    │   │       ├───babel
+    │   │       ├───estree
+    │   │       ├───generated
+    │   │       ├───transform
+    │   │       ├───traverse
+    │   │       └───utils
+    │   ├───ignore
+    │   ├───imurmurhash
+    │   ├───is-extglob
+    │   ├───is-glob
+    │   ├───isexe
+    │   │   └───test
+    │   ├───js-tokens
+    │   ├───jsesc
+    │   │   ├───bin
+    │   │   └───man
+    │   ├───json-buffer
+    │   │   └───test
+    │   ├───json-schema-traverse
+    │   │   └───spec
+    │   │       └───fixtures
+    │   ├───json-stable-stringify-without-jsonify
+    │   │   ├───example
+    │   │   └───test
+    │   ├───json5
+    │   │   ├───dist
+    │   │   └───lib
+    │   ├───keyv
+    │   │   └───src
+    │   ├───levn
+    │   │   └───lib
+    │   ├───lightningcss
+    │   │   └───node
+    │   ├───lightningcss-win32-x64-msvc
+    │   ├───locate-path
+    │   ├───lru-cache
+    │   ├───minimatch
+    │   │   └───dist
+    │   │       ├───commonjs
+    │   │       └───esm
+    │   ├───ms
+    │   ├───nanoid
+    │   │   ├───.claude
+    │   │   ├───async
+    │   │   ├───bin
+    │   │   ├───non-secure
+    │   │   └───url-alphabet
+    │   ├───natural-compare
+    │   ├───node-releases
+    │   │   └───data
+    │   │       ├───processed
+    │   │       └───release-schedule
+    │   ├───optionator
+    │   │   └───lib
+    │   ├───p-limit
+    │   ├───p-locate
+    │   ├───path-exists
+    │   ├───path-key
+    │   ├───picocolors
+    │   ├───picomatch
+    │   │   └───lib
+    │   ├───postcss
+    │   │   └───lib
+    │   ├───postcss-value-parser
+    │   │   └───lib
+    │   ├───prelude-ls
+    │   │   └───lib
+    │   ├───punycode
+    │   ├───react
+    │   │   └───cjs
+    │   ├───react-dom
+    │   │   └───cjs
+    │   ├───rolldown
+    │   │   ├───bin
+    │   │   └───dist
+    │   │       └───shared
+    │   ├───scheduler
+    │   │   └───cjs
+    │   ├───semver
+    │   │   └───bin
+    │   ├───shebang-command
+    │   ├───shebang-regex
+    │   ├───source-map-js
+    │   │   └───lib
+    │   ├───tailwindcss
+    │   │   └───dist
+    │   ├───tinyglobby
+    │   │   └───dist
+    │   ├───type-check
+    │   │   └───lib
+    │   ├───update-browserslist-db
+    │   ├───uri-js
+    │   │   └───dist
+    │   │       ├───es5
+    │   │       └───esnext
+    │   │           └───schemes
+    │   ├───vite
+    │   │   ├───bin
+    │   │   ├───dist
+    │   │   │   ├───client
+    │   │   │   └───node
+    │   │   │       └───chunks
+    │   │   ├───misc
+    │   │   └───types
+    │   │       └───internal
+    │   ├───which
+    │   │   └───bin
+    │   ├───word-wrap
+    │   ├───yallist
+    │   ├───yocto-queue
+    │   ├───zod
+    │   │   ├───locales
+    │   │   ├───mini
+    │   │   ├───src
+    │   │   │   ├───locales
+    │   │   │   ├───mini
+    │   │   │   ├───v3
+    │   │   │   │   ├───benchmarks
+    │   │   │   │   ├───helpers
+    │   │   │   │   ├───locales
+    │   │   │   │   └───tests
+    │   │   │   ├───v4
+    │   │   │   │   ├───classic
+    │   │   │   │   │   └───tests
+    │   │   │   │   ├───core
+    │   │   │   │   │   └───tests
+    │   │   │   │   │       └───locales
+    │   │   │   │   ├───locales
+    │   │   │   │   └───mini
+    │   │   │   │       └───tests
+    │   │   │   └───v4-mini
+    │   │   ├───v3
+    │   │   │   ├───helpers
+    │   │   │   └───locales
+    │   │   ├───v4
+    │   │   │   ├───classic
+    │   │   │   ├───core
+    │   │   │   ├───locales
+    │   │   │   └───mini
+    │   │   └───v4-mini
+    │   └───zod-validation-error
+    │       ├───v3
+    │       └───v4
+    ├───public
+    └───src
+        └───assets
+
+now tell me which file code you need to understand my app
+
+
+
+---------------------------------------------------------------
+backend/package.json
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "yaml": "^2.9.0"
+  }
+}
+backend/server.js
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+const configRoutes = require("./routes/configRoutes");
+
+app.use("/api/config", configRoutes);
+
+app.listen(5000, () => {
+  console.log("Backend running on port 5000");
+});
+
+backend/routes/configRoutes.js
+const express = require("express");
+const router = express.Router();
+
+const {
+  loadYaml,
+  saveYaml,
+} = require("../services/yamlService");
+
+router.post("/load", (req, res) => {
+  try {
+    const { repoPath } = req.body;
+
+    const yamlPath =
+      repoPath +
+      "/config-as-code/environments/egov-demo.yaml";
+
+    const data = loadYaml(yamlPath);
+
+    res.json({
+      success: true,
+      data,
+      yamlPath,
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: err.message,
+    });
+  }
+});
+
+router.post("/save", (req, res) => {
+  try {
+    const { yamlPath, data } = req.body;
+
+    saveYaml(yamlPath, data);
+
+    res.json({
+      success: true,
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: err.message,
+    });
+  }
+});
+
+module.exports = router;
+backend/services/yamlservices.js
+const fs = require("fs");
+const YAML = require("yaml");
+
+const loadYaml = (filePath) => {
+  const file = fs.readFileSync(filePath, "utf8");
+  return YAML.parse(file);
+};
+
+const saveYaml = (filePath, data) => {
+  const yamlString = YAML.stringify(data);
+  fs.writeFileSync(filePath, yamlString);
+};
+
+module.exports = {
+  loadYaml,
+  saveYaml,
+};
+
+
+frontend/package.json
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^4.3.0",
+    "vite": "^8.0.12"
+  }
+}
+
+frontend/src/main.jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+frontend/app.jsx
+import { useState } from "react";
+
+function App() {
+  const [repoPath, setRepoPath] = useState("");
+  const [config, setConfig] = useState(null);
+  const [yamlPath, setYamlPath] = useState("");
+
+  const loadConfig = async () => {
+    const res = await fetch(
+      "http://localhost:5000/api/config/load",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          repoPath,
+        }),
+      }
+    );
+
+    const result = await res.json();
+
+    setConfig(result.data);
+    setYamlPath(result.yamlPath);
+  };
+
+  const saveConfig = async () => {
+    await fetch(
+      "http://localhost:5000/api/config/save",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          yamlPath,
+          data: config,
+        }),
+      }
+    );
+
+    alert("Saved");
+  };
+
+  return (
+    <div className="p-10">
+      <h1 className="text-3xl font-bold mb-6">
+        UPYOG Configurator
+      </h1>
+
+      <input
+        type="text"
+        placeholder="Enter UPYOG Repo Path"
+        className="border p-2 w-full mb-4"
+        value={repoPath}
+        onChange={(e) =>
+          setRepoPath(e.target.value)
+        }
+      />
+
+      <button
+        onClick={loadConfig}
+        className="bg-blue-500 text-white px-4 py-2 rounded"
+      >
+        Load Config
+      </button>
+
+      {config && (
+        <div className="mt-8">
+          <label className="block mb-2">
+            Domain
+          </label>
+
+          <input
+            className="border p-2 w-full"
+            value={config.global?.domain || ""}
+            onChange={(e) =>
+              setConfig({
+                ...config,
+                global: {
+                  ...config.global,
+                  domain: e.target.value,
+                },
+              })
+            }
+          />
+
+          <button
+            onClick={saveConfig}
+            className="bg-green-500 text-white px-4 py-2 rounded mt-6"
+          >
+            Save Config
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
+
+C:\Users\MN154YB\OneDrive - EY\Desktop\SUDASTG\UPYOG-Setup-DevOps
